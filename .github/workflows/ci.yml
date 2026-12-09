@@ -1,0 +1,45 @@
+name: Verify Erdos 791 Fourier-Bochner Certificates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pytest and mpmath
+        run: pip install pytest mpmath
+      - name: Run independent mpmath.iv (30-dps) wide-margin continuum verifier
+        run: python -u scripts/verify_mpmath_iv.py
+      - name: Run AST-audited zero-float continuum verifier
+        run: python -u scripts/verify_additive_bases.py
+      - name: Run adversarial pytest suite
+        run: pytest -v tests/test_verify.py
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 library and audit 59 theorems (0 sorryAx, 0 Classical.choice, 0 ofReduceBool)
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean > axioms.txt
+          cat axioms.txt
+          if grep -F -q -e "sorryAx" -e "Classical.choice" -e "Lean.ofReduceBool" axioms.txt; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
+          test "$(wc -l < axioms.txt)" -eq 59
+          echo "ALL 59 THEOREMS VERIFIED CHOICE-FREE"

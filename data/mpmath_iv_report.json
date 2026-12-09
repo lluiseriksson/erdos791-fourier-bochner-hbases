@@ -1,0 +1,79 @@
+{
+  "certificates": {
+    "res_h2": {
+      "F_leaves_iv": 394,
+      "F_min_lo_iv": 7.023164978346278e-05,
+      "G_leaves_iv": 186,
+      "G_max_hi_iv": -7.0841331144871e-05,
+      "N0_certified": 24610081972,
+      "h": 2,
+      "min_mu_gap_iv": null,
+      "restricted": true,
+      "t_certified": "4109/5000",
+      "tag": "res_h2"
+    },
+    "res_h3": {
+      "F_leaves_iv": 78,
+      "F_min_lo_iv": 0.0005020204181988939,
+      "G_leaves_iv": 224,
+      "G_max_hi_iv": -0.0005024125484130907,
+      "N0_certified": 1615930155924954,
+      "h": 3,
+      "min_mu_gap_iv": 0.0016870688908683154,
+      "restricted": true,
+      "t_certified": "92/125",
+      "tag": "res_h3"
+    },
+    "res_h4": {
+      "F_leaves_iv": 70,
+      "F_min_lo_iv": 0.0003290015564602892,
+      "G_leaves_iv": 218,
+      "G_max_hi_iv": -0.0003227232785660093,
+      "N0_certified": 325306152694743566385152,
+      "h": 4,
+      "min_mu_gap_iv": 0.001391789303115466,
+      "restricted": true,
+      "t_certified": "79/125",
+      "tag": "res_h4"
+    },
+    "unres_h2": {
+      "F_leaves_iv": 583,
+      "F_min_lo_iv": 5.015699700536125e-05,
+      "G_leaves_iv": 364,
+      "G_max_hi_iv": -5.0157103834399176e-05,
+      "N0_certified": 78870047264,
+      "h": 2,
+      "min_mu_gap_iv": null,
+      "restricted": false,
+      "t_certified": "1121/1250",
+      "tag": "unres_h2"
+    },
+    "unres_h3": {
+      "F_leaves_iv": 319,
+      "F_min_lo_iv": 0.00015346244714276513,
+      "G_leaves_iv": 276,
+      "G_max_hi_iv": -0.00016158889591246666,
+      "N0_certified": 14642819276338766,
+      "h": 3,
+      "min_mu_gap_iv": 0.0009494526954796874,
+      "restricted": false,
+      "t_certified": "1821/2000",
+      "tag": "unres_h3"
+    },
+    "unres_h4": {
+      "F_leaves_iv": 185,
+      "F_min_lo_iv": 0.00011698306962329473,
+      "G_leaves_iv": 187,
+      "G_max_hi_iv": -0.00043018574223931924,
+      "N0_certified": 13583987748329660350464,
+      "h": 4,
+      "min_mu_gap_iv": 0.0010221167359448528,
+      "restricted": false,
+      "t_certified": "1843/2000",
+      "tag": "unres_h4"
+    }
+  },
+  "library": "mpmath.iv",
+  "precision_dps": 30,
+  "report_sha256": "40139593c16efacf0fb551d7b1d2775f95d887afd79d9ad0e3e925d2c1e4be8e"
+}
